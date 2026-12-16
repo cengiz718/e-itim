@@ -1,11 +1,13 @@
-<div align="center">
+# Minik Ceylan — Akıllı ve Etkileşimli Çocuk Eğitim Platformu
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**Geliştirici:** Mehmet Cengiz Akdağ
 
-  <h1>Built with AI Studio</h2>
+Minik Ceylan, okul öncesi, 1. sınıf ilkokul hazırlık, renkli heceleme, BİLSEM zekâ geliştirme, matematik, İngilizce, değerler eğitimi ve eğitici oyunlar içeren kapsamlı bir Android eğitim platformudur.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Özellikler
+- **Çoklu Yaş Grupları:** 3-4 yaş, 5-6 yaş ve 7-8 yaş için özel içerikler.
+- **BİLSEM & Zekâ Gelişimi:** Matrisler, küp sayma, örüntü ve mantık soruları.
+- **Sesli Okuma & TTS:** Android yerleşik Türkçe TTS desteği ile sesli soru okuma, heceleme ve telaffuz çalışmaları.
+- **Eğitici Oyunlar & Ödüller:** Yıldız kazanma sistemi, hafıza oyunları ve eğlenceli etkinlikler.
+- **Ebeveyn Kontrol Paneli:** PIN korumalı ayarlar ve gelişim raporlama.
+- **Android TV & Mi Box Uyumlu:** Kumanda dostu odak yönetimi ve büyük dokunmatik/uzaktan kumanda butonları.

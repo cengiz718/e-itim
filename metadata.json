@@ -1,0 +1,6 @@
+{
+  "name": "Minik Ceylan",
+  "description": "Okul öncesi, 1. sınıf, renkli hecelemeli okuma, BİLSEM, matematik, bilim, İngilizce, İslami eğitim ve gelişim raporlama platformu. Hazırlayan: Mehmet Cengiz Akdağ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
