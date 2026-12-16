@@ -16,20 +16,29 @@ class TextToSpeechHelper(context: Context) {
     private var pendingText: String? = null
 
     init {
-        tts = TextToSpeech(appContext) { status ->
-            if (isClosed) return@TextToSpeech
-            if (status == TextToSpeech.SUCCESS) {
-                val engine = tts ?: return@TextToSpeech
-                val result = engine.setLanguage(Locale("tr", "TR"))
-                isInitialized = result != TextToSpeech.LANG_MISSING_DATA &&
-                    result != TextToSpeech.LANG_NOT_SUPPORTED
-                if (isInitialized) {
-                    pendingText?.let { text ->
-                        pendingText = null
-                        speakNow(text, 0.9f)
+        try {
+            tts = TextToSpeech(appContext) { status ->
+                if (isClosed) return@TextToSpeech
+                if (status == TextToSpeech.SUCCESS) {
+                    val engine = tts ?: return@TextToSpeech
+                    val result = try {
+                        engine.setLanguage(Locale("tr", "TR"))
+                    } catch (_: Exception) {
+                        TextToSpeech.LANG_NOT_SUPPORTED
+                    }
+                    isInitialized = result != TextToSpeech.LANG_MISSING_DATA &&
+                        result != TextToSpeech.LANG_NOT_SUPPORTED
+                    if (isInitialized) {
+                        pendingText?.let { text ->
+                            pendingText = null
+                            speakNow(text, 0.9f)
+                        }
                     }
                 }
             }
+        } catch (_: Exception) {
+            tts = null
+            isInitialized = false
         }
     }
 

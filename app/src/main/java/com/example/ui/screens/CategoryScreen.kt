@@ -54,7 +54,17 @@ fun CategoryScreen(
                 "birinci-sinif" -> "İlkokul 1. Sınıf Dersleri"
                 "matematik" -> "Eğlenceli Matematik"
                 "ingilizce" -> "İngilizce Kelimeler"
-                "islami-egitim" -> "İslami Eğitim ve Değerler"
+                "siyer-kissalar" -> "Siyer, Kur'an Kıssaları ve Hadisler"
+                "ahlak-degerler" -> "Güzel Ahlak ve Değerler"
+                "uzay-doga" -> "Uzay ve Doğa Keşfi"
+                "hayvanlar-bitkiler" -> "Hayvanlar ve Bitkiler"
+                "geometri" -> "Geometri Dünyası"
+                "bilim-kesif" -> "Fen ve Basit Deneyler"
+                "dikkat-aktiviteleri" -> "Dikkat ve Hafıza"
+                "trafik-saglik" -> "Trafik, Güvenlik ve Sağlık"
+                "hayat-sosyal" -> "Hayat Bilgisi ve Meslekler"
+                "bilmece-yapboz" -> "Bilmece, Bulmaca ve Yapboz"
+                "duygu-sanat" -> "Duygular, Müzik ve Sanat"
                 else -> "Eğitim Modülleri"
             },
             fontSize = 22.sp,

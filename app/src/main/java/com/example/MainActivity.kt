@@ -1,7 +1,8 @@
-package com.example.ui
+package com.example
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -32,6 +33,15 @@ class MainActivity : ComponentActivity() {
                 var totalStars by remember { mutableIntStateOf(12) }
                 var completedModulesCount by remember { mutableIntStateOf(3) }
                 var settings by remember { mutableStateOf(ParentSettings()) }
+
+                BackHandler(enabled = currentScreen != "home") {
+                    ttsHelper.stop()
+                    currentScreen = if (currentScreen == "lesson" && selectedCategoryId.isNotEmpty()) {
+                        "category"
+                    } else {
+                        "home"
+                    }
+                }
 
                 Surface(
                     modifier = Modifier.fillMaxSize(),

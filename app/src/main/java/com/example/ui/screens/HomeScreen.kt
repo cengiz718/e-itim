@@ -43,24 +43,18 @@ fun HomeScreen(
     onOpenModule: (LessonModule) -> Unit,
     modules: List<LessonModule>
 ) {
-    val categories = listOf(
-        CategoryCardItem("siyer-kıssalar", "Siyer & Kıssalar", "Peygamberlerin hayatı, hadisler ve Kur'an kıssaları", Icons.Default.MenuBook, Color(0xFFDC2626), Color(0xFF991B1B)),
-        CategoryCardItem("bilsem", "BİLSEM & Zekâ", "Karma mantık, matris, küp sayma", Icons.Default.EmojiEvents, Color(0xFF2563EB), Color(0xFF1D4ED8)),
-        CategoryCardItem("uzay-doga", "Uzay ve Doğa Keşfi", "Gezegenler, uzay bilimi ve doğa", Icons.Default.Public, Color(0xFF0284C7), Color(0xFF0369A1)),
-        CategoryCardItem("hayvanlar-bitkiler", "Hayvanlar ve Bitkiler", "Ormanlar, sevimli dostlar ve bitkiler", Icons.Default.Eco, Color(0xFF059669), Color(0xFF047857)),
-        CategoryCardItem("ahlak-degerler", "Güzel Ahlak Bilgisi", "Sevgi, saygı, dürüstlük ve erdemler", Icons.Default.Favorite, Color(0xFFD97706), Color(0xFFB45309)),
-        CategoryCardItem("dikkat-aktiviteleri", "Dikkat Aktiviteleri", "Farkı bulma ve odaklanma testleri", Icons.Default.Visibility, Color(0xFF7C3AED), Color(0xFF6D28D9)),
-        CategoryCardItem("heceleme-sesli", "Renkli Heceleme", "Hece büyütme ve sesli okuma stüdyosu", Icons.Default.VolumeUp, Color(0xFF0EA5E9), Color(0xFF0284C7)),
-        CategoryCardItem("matematik", "Eğlenceli Matematik", "Toplama, çıkarma ve problemler", Icons.Default.Calculate, Color(0xFFDB2777), Color(0xFFBE185D)),
-        CategoryCardItem("egitici-oyunlar", "Eğitici Oyunlar", "Hafıza, bulmaca ve yapboz oyunları", Icons.Default.SportsEsports, Color(0xFFF59E0B), Color(0xFFD97706)),
-        CategoryCardItem("gelisim-raporlari", "Gelişim Raporları", "Çözülen sorular ve günlük ilerleme", Icons.Default.BarChart, Color(0xFF3B82F6), Color(0xFF1D4ED8))
+    val quickTools = listOf(
+        CategoryCardItem("heceleme-sesli", "Renkli Heceleme", "Sesli okuma stüdyosu", Icons.Default.VolumeUp, Color(0xFF0EA5E9), Color(0xFF0284C7)),
+        CategoryCardItem("egitici-oyunlar", "Eğitici Oyunlar", "Hafıza & bulmaca", Icons.Default.SportsEsports, Color(0xFFF59E0B), Color(0xFFD97706)),
+        CategoryCardItem("gelisim-raporlari", "Gelişim Raporları", "Yıldızlar & ilerleme", Icons.Default.BarChart, Color(0xFF3B82F6), Color(0xFF1D4ED8)),
+        CategoryCardItem("siyer-kissalar", "Siyer & Kıssalar", "2 modül · 12 soru", Icons.Default.MenuBook, Color(0xFFDC2626), Color(0xFF991B1B))
     )
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFFF8FAFC))
-            .padding(16.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         // Welcome Banner
         Box(
@@ -72,110 +66,186 @@ fun HomeScreen(
                         colors = listOf(Color(0xFF38BDF8), Color(0xFF0284C7))
                     )
                 )
-                .padding(20.dp)
+                .padding(18.dp)
         ) {
             Column {
                 Text(
                     text = "Merhaba Minik Ceylan! 🌟",
                     color = Color.White,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 24.sp
+                    fontSize = 22.sp
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Siyer, Kur'an Kıssaları, Uzay, Hayvanlar, Ahlak ve Dikkat Geliştirme Akademileri!",
+                    text = "${modules.size} çeşit eğitim modülü, sesli okuma stüdyosu ve eğlenceli oyunlar!",
                     color = Color(0xFFE0F2FE),
-                    fontSize = 14.sp
+                    fontSize = 13.sp
                 )
             }
         }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Text(
-            text = "Eğitim Akademileri (Kumanda ve Dokunmatik Uyumlu)",
-            fontWeight = FontWeight.Bold,
-            fontSize = 18.sp,
-            color = Color(0xFF0F172A)
-        )
 
         Spacer(modifier = Modifier.height(12.dp))
 
         LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            columns = GridCells.Adaptive(minSize = 160.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(bottom = 16.dp),
             modifier = Modifier.fillMaxSize()
         ) {
-            items(categories) { cat ->
-                val interactionSource = remember { MutableInteractionSource() }
-                val isFocused by interactionSource.collectIsFocusedAsState()
-                val scale by animateFloatAsState(targetValue = if (isFocused) 1.04f else 1.0f, label = "card_scale")
+            // Quick tools section (Reading studio, Games, Reports, Siyer category)
+            items(quickTools) { tool ->
+                HomeCard(
+                    title = tool.title,
+                    subtitle = tool.subtitle,
+                    badge = "Öne Çıkan",
+                    icon = tool.icon,
+                    colorStart = tool.colorStart,
+                    colorEnd = tool.colorEnd,
+                    onClick = { onSelectCategory(tool.id) }
+                )
+            }
 
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(130.dp)
-                        .scale(scale)
-                        .focusable(interactionSource = interactionSource)
-                        .clickable(
-                            interactionSource = interactionSource,
-                            indication = null
-                        ) { onSelectCategory(cat.id) }
-                        .border(
-                            width = if (isFocused) 4.dp else 0.dp,
-                            color = if (isFocused) Color(0xFFF59E0B) else Color.Transparent,
-                            shape = RoundedCornerShape(16.dp)
-                        ),
-                    shape = RoundedCornerShape(16.dp),
-                    elevation = CardDefaults.cardElevation(defaultElevation = if (isFocused) 8.dp else 4.dp)
+            // All 20 distinct rich modules
+            items(modules, key = { it.id }) { mod ->
+                val colors = moduleAccentGradient(mod.accentColor)
+                HomeCard(
+                    title = mod.title,
+                    subtitle = mod.subtitle,
+                    badge = mod.subjectTag,
+                    icon = moduleIcon(mod.iconName),
+                    colorStart = colors.first,
+                    colorEnd = colors.second,
+                    onClick = { onOpenModule(mod) }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HomeCard(
+    title: String,
+    subtitle: String,
+    badge: String,
+    icon: ImageVector,
+    colorStart: Color,
+    colorEnd: Color,
+    onClick: () -> Unit
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isFocused by interactionSource.collectIsFocusedAsState()
+    val scale by animateFloatAsState(targetValue = if (isFocused) 1.04f else 1.0f, label = "card_scale")
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(142.dp)
+            .scale(scale)
+            .focusable(interactionSource = interactionSource)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick
+            )
+            .border(
+                width = if (isFocused) 4.dp else 0.dp,
+                color = if (isFocused) Color(0xFFF59E0B) else Color.Transparent,
+                shape = RoundedCornerShape(16.dp)
+            ),
+        shape = RoundedCornerShape(16.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (isFocused) 8.dp else 4.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Brush.verticalGradient(colors = listOf(colorStart, colorEnd)))
+                .padding(14.dp)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(
                         modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                Brush.verticalGradient(
-                                    colors = listOf(cat.colorStart, cat.colorEnd)
-                                )
-                            )
-                            .padding(16.dp)
+                            .size(34.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color.White.copy(alpha = 0.25f)),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Column(
-                            modifier = Modifier.fillMaxSize(),
-                            verticalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(Color.White.copy(alpha = 0.25f)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = cat.icon,
-                                    contentDescription = cat.title,
-                                    tint = Color.White,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                            Column {
-                                Text(
-                                    text = cat.title,
-                                    color = Color.White,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 15.sp
-                                )
-                                Text(
-                                    text = cat.subtitle,
-                                    color = Color.White.copy(alpha = 0.9f),
-                                    fontSize = 11.sp,
-                                    maxLines = 1
-                                )
-                            }
-                        }
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = title,
+                            tint = Color.White,
+                            modifier = Modifier.size(18.dp)
+                        )
                     }
+                    Surface(
+                        color = Color.White.copy(alpha = 0.22f),
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Text(
+                            text = badge,
+                            color = Color.White,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                            maxLines = 1
+                        )
+                    }
+                }
+                Column {
+                    Text(
+                        text = title,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                        maxLines = 2,
+                        lineHeight = 17.sp
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = subtitle,
+                        color = Color.White.copy(alpha = 0.9f),
+                        fontSize = 11.sp,
+                        maxLines = 1
+                    )
                 }
             }
         }
     }
+}
+
+private fun moduleAccentGradient(accent: String): Pair<Color, Color> = when (accent) {
+    "red" -> Color(0xFFEF4444) to Color(0xFF991B1B)
+    "blue" -> Color(0xFF2563EB) to Color(0xFF1D4ED8)
+    "emerald" -> Color(0xFF10B981) to Color(0xFF047857)
+    "amber" -> Color(0xFFF59E0B) to Color(0xFFB45309)
+    "purple" -> Color(0xFF8B5CF6) to Color(0xFF6D28D9)
+    "pink" -> Color(0xFFEC4899) to Color(0xFFBE185D)
+    else -> Color(0xFF0EA5E9) to Color(0xFF0369A1)
+}
+
+private fun moduleIcon(name: String): ImageVector = when (name) {
+    "MenuBook" -> Icons.Default.MenuBook
+    "Favorite" -> Icons.Default.Favorite
+    "Award" -> Icons.Default.EmojiEvents
+    "Public" -> Icons.Default.Public
+    "Eco" -> Icons.Default.Eco
+    "Calculate" -> Icons.Default.Calculate
+    "ChangeHistory" -> Icons.Default.ChangeHistory
+    "BookOpen" -> Icons.Default.AutoStories
+    "Language" -> Icons.Default.Language
+    "Science" -> Icons.Default.Science
+    "Visibility" -> Icons.Default.Visibility
+    "LocalHospital" -> Icons.Default.LocalHospital
+    "Work" -> Icons.Default.Work
+    "Extension" -> Icons.Default.Extension
+    "Palette" -> Icons.Default.Palette
+    else -> Icons.Default.School
 }
