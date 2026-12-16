@@ -66,7 +66,7 @@ class MainActivity : ComponentActivity() {
                                             activeModule = mod
                                             currentScreen = "lesson"
                                         },
-                                        modules = SampleData.modules
+                                        modules = emptyList()
                                     )
                                 }
                                 "category" -> {
